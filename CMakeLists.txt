@@ -20,6 +20,10 @@ project(ambuilder)
 enable_language(C)
 enable_language(Fortran)
 
+if (${PROJECT_SOURCE_DIR} MATCHES " " OR ${PROJECT_BINARY_DIR} MATCHES " ")
+  message(FATAL_ERROR "Configuring ambuilder from a path that contains spaces is not supported. Please reconfigure with a different path.")
+endif()
+
 message(STATUS "Generating project files in build directory: ${PROJECT_BINARY_DIR}")
 message(STATUS "C compiler is ${CMAKE_C_COMPILER} (${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION})")
 message(STATUS "Fortran compiler is ${CMAKE_Fortran_COMPILER} (${CMAKE_Fortran_COMPILER_ID} ${CMAKE_Fortran_COMPILER_VERSION})")
